@@ -87,7 +87,9 @@ label.l{font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:3
 .zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .zoom.on{display:flex}.zoom img{max-width:min(92vw,640px);max-height:86vh;border-radius:12px}
 textarea{width:100%;min-height:110px;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--field)}
-ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:8px 0}
+
+.sl{font-size:12px;color:#ffb36b;margin-top:2px}
+ol.steps{padding-left:22px;margin:6px 0 4px}ol.steps li{margin:10px 0;line-height:1.55}.sh{font-weight:700;margin-top:14px}
 .bm{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--g);color:#0b0b0c;font-weight:700;text-decoration:none;cursor:grab}
 .hint{font-size:12.5px;color:var(--sub)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -109,7 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  <div class="row">
   <input type="search" id="q" placeholder="상품 이름으로 찾기 (중국어·내가 붙인 이름)">
   <select id="st"><option value="all">전체</option><option value="0">아직 안 정함</option><option value="1">✅ 살 것</option><option value="2">🤔 고민</option><option value="3">❌ 패스</option></select>
-  <select id="sort"><option value="def">카테고리순</option><option value="new">최근 찜한 순</option><option value="lo">가격 낮은순</option><option value="hi">가격 높은순</option></select>
+  <select id="sort"><option value="def">카테고리순</option><option value="new">최근 찜한 순</option><option value="lo">가격 낮은순</option><option value="hi">가격 높은순</option><option value="sold">많이 팔린 순</option></select>
  </div>
  <div class="row" style="margin-top:6px">
   <label class="chip"><input type="checkbox" id="nw"> 새로 찜한 것만</label>
@@ -122,7 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="zoom" id="zoom"><img alt="" referrerpolicy="no-referrer"></div>
 <script>
 {
-const BOOKMARKLET="javascript:%28async%28%29%3D%3E%7B%0Aif%28%21%2Fpinduoduo%5C.com%7Cyangkeduo%5C.com%2F.test%28location.host%29%7C%7C%21%2Flikes%2F.test%28location.pathname%29%29%7Balert%28%27%ED%8C%90%EB%91%AC%EB%91%AC%20%EC%9B%B9%28mobile.pinduoduo.com%29%EC%97%90%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%ED%95%9C%20%EB%92%A4%2C%20%EB%82%B4%20%EC%B0%9C%28%E6%94%B6%E8%97%8F%29%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%20%EB%88%8C%EB%9F%AC%20%EC%A3%BC%EC%84%B8%EC%9A%94.%27%29%3Breturn%7D%0Aconst%20old%3Ddocument.getElementById%28%27__pddgrab%27%29%3Bif%28old%29old.remove%28%29%3B%0Aconst%20box%3Ddocument.createElement%28%27div%27%29%3Bbox.id%3D%27__pddgrab%27%3B%0Abox.style.cssText%3D%27position%3Afixed%3Binset%3A0%3Bz-index%3A2147483647%3Bbackground%3Argba%2810%2C10%2C12%2C.92%29%3Bcolor%3A%23eee%3Bfont%3A15px%2F1.5%20system-ui%2Csans-serif%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bjustify-content%3Acenter%3Bgap%3A12px%3Bpadding%3A20px%3Btext-align%3Acenter%27%3B%0Abox.innerHTML%3D%27%3Cb%20style%3D%22font-size%3A18px%22%3E%EC%B0%9C%20%EB%AA%A9%EB%A1%9D%20%EB%B6%88%EB%9F%AC%EC%98%A4%EB%8A%94%20%EC%A4%91%E2%80%A6%3C%2Fb%3E%3Cdiv%20id%3D%22__pddmsg%22%3E%ED%8E%98%EC%9D%B4%EC%A7%80%EB%A5%BC%20%EB%81%9D%EA%B9%8C%EC%A7%80%20%EB%82%B4%EB%A6%AC%EA%B3%A0%20%EC%9E%88%EC%96%B4%EC%9A%94.%20%EC%B0%BD%EC%9D%84%20%EB%8B%AB%EC%A7%80%20%EB%A7%90%EA%B3%A0%20%EA%B8%B0%EB%8B%A4%EB%A0%A4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%3C%2Fdiv%3E%27%3B%0Adocument.body.appendChild%28box%29%3B%0Aconst%20msg%3Dt%3D%3Edocument.getElementById%28%27__pddmsg%27%29.textContent%3Dt%3B%0Aconst%20sleep%3Dms%3D%3Enew%20Promise%28r%3D%3EsetTimeout%28r%2Cms%29%29%3B%0Aconst%20count%3D%28%29%3D%3Edocument.body.innerText.split%28%27%E6%89%BE%E7%9B%B8%E4%BC%BC%27%29.length-1%3B%0Alet%20last%3D-1%2Csame%3D0%3Bconst%20t0%3DDate.now%28%29%3B%0Awhile%28Date.now%28%29-t0%3C300000%29%7Bwindow.scrollTo%280%2C%28document.scrollingElement%7C%7Cdocument.documentElement%29.scrollHeight%29%3Bawait%20sleep%281200%29%3Bconst%20c%3Dcount%28%29%3Bmsg%28c%2B%27%EA%B0%9C%20%EC%B0%BE%EB%8A%94%20%EC%A4%91%E2%80%A6%27%29%3Bif%28c%3D%3D%3Dlast%29%7Bif%28%2B%2Bsame%3E%3D5%29break%7Delse%7Bsame%3D0%3Blast%3Dc%7D%7D%0Aconst%20btns%3D%5B...document.querySelectorAll%28%27%2A%27%29%5D.filter%28e%3D%3Ee.childElementCount%3D%3D%3D0%26%26e.textContent.trim%28%29%3D%3D%3D%27%E6%89%BE%E7%9B%B8%E4%BC%BC%27%29%3B%0Aconst%20info%3Del%3D%3E%7Bfor%28let%20n%3Del%2Cd%3D0%3Bn%26%26d%3C14%3Bn%3Dn.parentElement%2Cd%2B%2B%29%7Bconst%20k%3DObject.keys%28n%29.find%28k%3D%3Ek.startsWith%28%27__reactFiber%27%29%7C%7Ck.startsWith%28%27__reactInternalInstance%27%29%7C%7Ck.startsWith%28%27__reactProps%27%29%29%3Bif%28%21k%29continue%3Blet%20f%3Dn%5Bk%5D%3Bfor%28let%20j%3D0%3Bj%3C25%26%26f%3Bj%2B%2B%29%7Bconst%20p%3Df.memoizedProps%7C%7Cf.pendingProps%7C%7Cf%3Btry%7Bconst%20s%3DJSON.stringify%28p%2C%28kk%2Cv%29%3D%3E%28typeof%20v%3D%3D%3D%27object%27%26%26v%26%26%28v.nodeType%7C%7Cv.%24%24typeof%29%29%3Fundefined%3Av%29%3Bconst%20m%3Ds%26%26s.match%28%2F%22goods_%3F%5BiI%5Dd%22%5Cs%2A%3A%5Cs%2A%22%3F%28%5Cd%7B6%2C%7D%29%2F%29%3Bif%28m%29%7Bconst%20t%3Ds.match%28%2F%22%28%3F%3Ahd_thumb_url%7Cthumb_url%7CthumbUrl%7ChdThumbUrl%7Cimage_url%7CimageUrl%29%22%5Cs%2A%3A%5Cs%2A%22%28%5B%5E%22%5D%2B%29%22%2F%29%3Bconst%20nm%3Ds.match%28%2F%22goods_%3F%5BnN%5Dame%22%5Cs%2A%3A%5Cs%2A%22%28%28%3F%3A%5B%5E%22%5C%5C%5D%7C%5C%5C.%29%2A%29%22%2F%29%3Breturn%20%5Bm%5B1%5D%2Ct%3Ft%5B1%5D%3A%27%27%2Cnm%3FJSON.parse%28%27%22%27%2Bnm%5B1%5D%2B%27%22%27%29%3A%27%27%5D%7D%7Dcatch%28e%29%7B%7Df%3Df.return%7D%7Dreturn%20%5B%27%27%2C%27%27%2C%27%27%5D%7D%3B%0Aconst%20items%3D%5B%5D%3Bconst%20seen%3Dnew%20Set%28%29%3B%0Afor%28const%20b%20of%20btns%29%7Blet%20c%3Db%3Bfor%28let%20i%3D0%3Bi%3C12%26%26c%3Bi%2B%2B%29%7Bc%3Dc.parentElement%3Bif%28c%26%26c.querySelector%28%27img%27%29%26%26c.innerText.includes%28%27%C2%A5%27%29%29break%7D%0A%20const%20%5Bg%2Cimg%2Cnm%5D%3Dinfo%28b%29%3Bif%28%21g%7C%7Cseen.has%28g%29%29continue%3Bseen.add%28g%29%3B%0A%20const%20txt%3Dc%3Fc.innerText%3A%27%27%3Bconst%20pm%3D%5B...txt.matchAll%28%2F%C2%A5%5Cn%3F%28%5B%5Cd.%5D%2B%29%5Cn%3F%28%5C.%5Cd%2B%29%3F%2Fg%29%5D%5B0%5D%3B%0A%20const%20lines%3Dtxt.split%28%27%5Cn%27%29.map%28s%3D%3Es.trim%28%29%29.filter%28Boolean%29%3B%0A%20const%20title%3Dnm%7C%7Clines.reduce%28%28a%2Cb%29%3D%3Eb.length%3Ea.length%3Fb%3Aa%2C%27%27%29%3B%0A%20items.push%28%5Bg%2Ctitle.slice%280%2C80%29%2Cpm%3F%2B%28pm%5B1%5D%2B%28pm%5B2%5D%7C%7C%27%27%29%29%3A0%2Cimg.split%28%27%3F%27%29%5B0%5D%5D%29%3B%7D%0Aconst%20out%3DJSON.stringify%28%7Bpdd%3A1%2Cat%3Anew%20Date%28%29.toISOString%28%29.slice%280%2C10%29%2Citems%7D%29%3B%0Abox.innerHTML%3D%27%3Cb%20style%3D%22font-size%3A18px%22%3E%EC%B0%9C%20%27%2Bitems.length%2B%27%EA%B0%9C%EB%A5%BC%20%EC%B0%BE%EC%95%98%EC%96%B4%EC%9A%94%3C%2Fb%3E%3Cdiv%3E%EC%95%84%EB%9E%98%20%EB%B2%84%ED%8A%BC%EC%9D%84%20%EB%88%84%EB%A5%B4%EB%A9%B4%20%EB%B3%B5%EC%82%AC%EB%8F%BC%EC%9A%94.%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EC%95%B1%EC%9C%BC%EB%A1%9C%20%EB%8F%8C%EC%95%84%EA%B0%80%EC%84%9C%20%EB%B6%99%EC%97%AC%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%3C%2Fdiv%3E%3Cbutton%20id%3D%22__pddcopy%22%20style%3D%22font%3A700%2016px%20system-ui%3Bpadding%3A12px%2022px%3Bborder%3A0%3Bborder-radius%3A12px%3Bbackground%3A%23ececef%3Bcolor%3A%23111%3Bcursor%3Apointer%22%3E%EB%B3%B5%EC%82%AC%ED%95%98%EA%B8%B0%3C%2Fbutton%3E%3Ctextarea%20id%3D%22__pddout%22%20style%3D%22width%3Amin%28560px%2C90vw%29%3Bheight%3A120px%3Bfont%3A11px%20monospace%3Bbackground%3A%231f1f23%3Bcolor%3A%23ccc%3Bborder%3A1px%20solid%20%23333%3Bborder-radius%3A8px%22%3E%27%2Bout.replace%28%2F%3C%2Fg%2C%27%26lt%3B%27%29%2B%27%3C%2Ftextarea%3E%3Cbutton%20id%3D%22__pddclose%22%20style%3D%22background%3Anone%3Bborder%3A0%3Bcolor%3A%23999%3Bcursor%3Apointer%22%3E%EB%8B%AB%EA%B8%B0%3C%2Fbutton%3E%27%3B%0Adocument.getElementById%28%27__pddcopy%27%29.onclick%3Dasync%20e%3D%3E%7Bconst%20ta%3Ddocument.getElementById%28%27__pddout%27%29%3Bta.select%28%29%3Blet%20ok%3Dfalse%3Btry%7Bawait%20navigator.clipboard.writeText%28out%29%3Bok%3Dtrue%7Dcatch%28err%29%7Bok%3Ddocument.execCommand%28%27copy%27%29%7De.target.textContent%3Dok%3F%27%EB%B3%B5%EC%82%AC%EB%90%90%EC%96%B4%EC%9A%94%20%E2%9C%93%27%3A%27%EC%9C%84%20%EA%B8%80%EC%9E%90%EB%A5%BC%20%EA%B8%B8%EA%B2%8C%20%EB%88%8C%EB%9F%AC%20%EC%A7%81%EC%A0%91%20%EB%B3%B5%EC%82%AC%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%27%7D%3B%0Adocument.getElementById%28%27__pddclose%27%29.onclick%3D%28%29%3D%3Ebox.remove%28%29%3B%0Awindow.__pddLast%3Dout%3B%0A%7D%29%28%29%3B";
+const BOOKMARKLET="javascript:(async()%3D%3E%7B%0Aif(!%2Fpinduoduo%5C.com%7Cyangkeduo%5C.com%2F.test(location.host)%7C%7C!%2Flikes%2F.test(location.pathname))%7Balert('%ED%8C%90%EB%91%AC%EB%91%AC%20%EC%9B%B9(mobile.pinduoduo.com)%EC%97%90%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%ED%95%9C%20%EB%92%A4%2C%20%EB%82%B4%20%EC%B0%9C(%E6%94%B6%E8%97%8F)%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%20%EB%88%8C%EB%9F%AC%20%EC%A3%BC%EC%84%B8%EC%9A%94.')%3Breturn%7D%0Aconst%20old%3Ddocument.getElementById('__pddgrab')%3Bif(old)old.remove()%3B%0Aconst%20box%3Ddocument.createElement('div')%3Bbox.id%3D'__pddgrab'%3B%0Abox.style.cssText%3D'position%3Afixed%3Binset%3A0%3Bz-index%3A2147483647%3Bbackground%3Argba(10%2C10%2C12%2C.92)%3Bcolor%3A%23eee%3Bfont%3A15px%2F1.5%20system-ui%2Csans-serif%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Balign-items%3Acenter%3Bjustify-content%3Acenter%3Bgap%3A12px%3Bpadding%3A20px%3Btext-align%3Acenter'%3B%0Abox.innerHTML%3D'%3Cb%20style%3D%22font-size%3A18px%22%3E%EC%B0%9C%20%EB%AA%A9%EB%A1%9D%20%EB%B6%88%EB%9F%AC%EC%98%A4%EB%8A%94%20%EC%A4%91%E2%80%A6%3C%2Fb%3E%3Cdiv%20id%3D%22__pddmsg%22%3E%ED%8E%98%EC%9D%B4%EC%A7%80%EB%A5%BC%20%EB%81%9D%EA%B9%8C%EC%A7%80%20%EB%82%B4%EB%A6%AC%EA%B3%A0%20%EC%9E%88%EC%96%B4%EC%9A%94.%20%EC%B0%BD%EC%9D%84%20%EB%8B%AB%EC%A7%80%20%EB%A7%90%EA%B3%A0%20%EA%B8%B0%EB%8B%A4%EB%A0%A4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%3C%2Fdiv%3E'%3B%0Adocument.body.appendChild(box)%3B%0Aconst%20msg%3Dt%3D%3Edocument.getElementById('__pddmsg').textContent%3Dt%3B%0Aconst%20sleep%3Dms%3D%3Enew%20Promise(r%3D%3EsetTimeout(r%2Cms))%3B%0Aconst%20count%3D()%3D%3Edocument.body.textContent.split('%E6%89%BE%E7%9B%B8%E4%BC%BC').length-1%3B%0Alet%20last%3D-1%2Csame%3D0%3Bconst%20t0%3DDate.now()%3B%0Awhile(Date.now()-t0%3C300000)%7Bwindow.scrollTo(0%2C(document.scrollingElement%7C%7Cdocument.documentElement).scrollHeight)%3Bawait%20sleep(500)%3Bconst%20c%3Dcount()%3Bmsg(c%2B'%EA%B0%9C%20%EC%B0%BE%EB%8A%94%20%EC%A4%91%E2%80%A6%20(%EC%B0%9C%EC%9D%B4%20%EB%A7%8E%EC%9C%BC%EB%A9%B4%2030%EC%B4%88%EC%AF%A4%20%EA%B1%B8%EB%A0%A4%EC%9A%94)')%3Bif(c%3D%3D%3Dlast)%7Bif(%2B%2Bsame%3E%3D6)break%7Delse%7Bsame%3D0%3Blast%3Dc%7D%7D%0Aconst%20btns%3D%5B...document.querySelectorAll('*')%5D.filter(e%3D%3Ee.childElementCount%3D%3D%3D0%26%26e.textContent.trim()%3D%3D%3D'%E6%89%BE%E7%9B%B8%E4%BC%BC')%3B%0Aconst%20info%3Del%3D%3E%7Bfor(let%20n%3Del%2Cd%3D0%3Bn%26%26d%3C14%3Bn%3Dn.parentElement%2Cd%2B%2B)%7Bconst%20k%3DObject.keys(n).find(k%3D%3Ek.startsWith('__reactFiber')%7C%7Ck.startsWith('__reactInternalInstance'))%3Bif(!k)continue%3Blet%20f%3Dn%5Bk%5D%3Bfor(let%20j%3D0%3Bj%3C30%26%26f%3Bj%2B%2B)%7Bconst%20p%3Df.memoizedProps%3Bif(p%26%26typeof%20p%3D%3D%3D'object'%26%26p.goods%26%26p.goods.goodsId)return%20p.goods%3Bf%3Df.return%7D%7Dreturn%20null%7D%3B%0Aconst%20pr%3Dx%3D%3E%7Btry%7Bconst%20t%3D(x.goodsPriceContent.displayItems%7C%7C%5B%5D).map(d%3D%3Ed.text).join('').replace(%2F%5B%5E%5Cd.%5D%2Fg%2C'')%3Bif(%2Bt)return%20%2Bt%7Dcatch(e)%7B%7Dreturn%20(%2Bx.price%7C%7C0)%2F100%7D%3B%0Aconst%20items%3D%5B%5D%3Bconst%20seen%3Dnew%20Set()%3B%0Afor(const%20b%20of%20btns)%7Bconst%20x%3Dinfo(b)%3Bif(!x)continue%3Bconst%20g%3DString(x.goodsId)%3Bif(seen.has(g))continue%3Bseen.add(g)%3B%0A%20items.push(%5Bg%2CString(x.goodsName%7C%7Cx.shortName%7C%7C'').slice(0%2C80)%2Cpr(x)%2CString(x.thumbUrl%7C%7Cx.hdUrl%7C%7C'').split('%3F')%5B0%5D%2CString(x.salesTip%7C%7C'')%2C(x.soldoutStatus%7C%7Cx.isOnSale%3D%3D%3Dfalse)%3F1%3A0%2C%2Bx.favoritedTime%7C%7C0%5D)%3B%7D%0Aconst%20out%3DJSON.stringify(%7Bpdd%3A1%2Cat%3Anew%20Date().toISOString().slice(0%2C10)%2Citems%7D)%3B%0Aconst%20APP%3D'__APP__'%3Blet%20appWin%3Dnull%2Csent%3Dfalse%3B%0Awindow.addEventListener('message'%2Ce%3D%3E%7Bif(e.data%3D%3D%3D'pdd-ready'%26%26appWin%26%26e.origin%3D%3D%3Dnew%20URL(APP).origin%26%26!sent)%7Bsent%3Dtrue%3BappWin.postMessage(out%2Ce.origin)%3Bmsg2('%EB%B3%B4%EB%83%88%EC%96%B4%EC%9A%94!%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EC%B0%BD%EC%97%90%EC%84%9C%20%ED%99%95%EC%9D%B8%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%20%E2%9C%93')%7D%7D)%3B%0Aconst%20B%3D'font%3A700%2017px%20system-ui%3Bpadding%3A14px%2026px%3Bborder%3A0%3Bborder-radius%3A14px%3Bcursor%3Apointer%3B'%3B%0Abox.innerHTML%3D'%3Cb%20style%3D%22font-size%3A19px%22%3E%EC%B0%9C%20'%2Bitems.length%2B'%EA%B0%9C%EB%A5%BC%20%EC%B0%BE%EC%95%98%EC%96%B4%EC%9A%94%20%F0%9F%8E%89%3C%2Fb%3E%3Cbutton%20id%3D%22__pddsend%22%20style%3D%22'%2BB%2B'background%3A%237ee0a1%3Bcolor%3A%230b0b0c%22%3E%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%A1%9C%20%EB%B3%B4%EB%82%B4%EA%B8%B0%20%E2%86%92%3C%2Fbutton%3E%3Cdiv%20id%3D%22__pddmsg2%22%20style%3D%22color%3A%23aaa%3Bfont-size%3A13px%22%3E%EB%88%84%EB%A5%B4%EB%A9%B4%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EA%B0%80%20%EC%97%B4%EB%A6%AC%EB%A9%B4%EC%84%9C%20%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C%20%EB%93%A4%EC%96%B4%EA%B0%80%EC%9A%94.%3C%2Fdiv%3E%3Cbutton%20id%3D%22__pddclose%22%20style%3D%22background%3Anone%3Bborder%3A0%3Bcolor%3A%23888%3Bcursor%3Apointer%3Bmargin-top%3A8px%22%3E%EB%8B%AB%EA%B8%B0%3C%2Fbutton%3E'%3B%0Aconst%20msg2%3Dt%3D%3Edocument.getElementById('__pddmsg2').textContent%3Dt%3B%0Adocument.getElementById('__pddsend').onclick%3D()%3D%3E%7Btry%7Bnavigator.clipboard.writeText(out).catch(()%3D%3E%7B%7D)%7Dcatch(err)%7B%7D%0A%20sent%3Dfalse%3BappWin%3Dwindow.open(APP%2B'%23recv'%2C'_blank')%3B%0A%20if(!appWin)%7Blocation.href%3DAPP%2B'%23paste'%3Breturn%7D%0A%20msg2('%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EB%A5%BC%20%EC%97%AC%EB%8A%94%20%EC%A4%91%E2%80%A6%20%EC%95%88%20%EB%84%98%EC%96%B4%EA%B0%80%EB%A9%B4%20%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%EC%9D%98%20%EB%B6%99%EC%97%AC%EB%84%A3%EA%B8%B0%20%EC%B9%B8%EC%97%90%20%EB%B6%99%EC%97%AC%EB%84%A3%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%20(%EC%9D%B4%EB%AF%B8%20%EB%B3%B5%EC%82%AC%ED%95%B4%20%EB%92%80%EC%96%B4%EC%9A%94).')%7D%3B%0Adocument.getElementById('__pddclose').onclick%3D()%3D%3Ebox.remove()%3B%0Awindow.__pddLast%3Dout%3B%0A%7D)()%3B%0A".replace('__APP__',encodeURIComponent(location.origin+location.pathname));
 const CATS=[
  ['폰·이어폰 케이스',/手机壳|airpods|airpod|耳机套|耳机壳|保护壳|手机套|手机膜|表带|平板壳|ipad.*保护套/i],
  ['캐릭터 굿즈',/吉伊|chiikawa|乌萨奇|小八|哈姆|森贝儿|轻松熊|美乐蒂|库洛米|米菲|三丽鸥|拓麻歌子|蜡笔小新|史努比|皮卡丘|蒙奇奇/i],
@@ -155,14 +157,16 @@ const list=()=>S.order.map(g=>S.items[g]).filter(it=>it&&!it.gone);
 const catIdx=it=>S.cats[it.g]!=null?S.cats[it.g]:catOf(it.t);
 const ordered=()=>{const m={};S.orders.forEach(o=>o.items.forEach(g=>m[g]=o.name));return m};
 const basket=()=>{const od=ordered();return list().filter(it=>S.picks[it.g]===1&&!od[it.g])};
+function soldN(it){const m=String(it.sl||'').match(/([\d.]+)\s*(万)?/);return m?(+m[1])*(m[2]?10000:1):-1}
+function soldTxt(it){const m=String(it.sl||'').match(/([\d.]+)\s*(万)?(\+)?/);if(!m)return '';return (m[2]?m[1]+'만':(+m[1]).toLocaleString())+(m[3]?'+':'')+'개 팔림'}
 function card(it,od){
  const g=it.g,s=S.picks[g]||0,done=od[g],inC=S.cmp.includes(g),ko=S.names[g];
  return `<div class="c s${s}${done?' done':''}" data-g="${esc(g)}">
  <div class="im" data-zoom="${esc(it.img)}"><img loading="lazy" referrerpolicy="no-referrer" src="${src(it.img)}" alt="">
- <div class="tags">${it.isNew?'<span class="tg">NEW</span>':''}${done?`<span class="tg">${esc(done)} 주문함</span>`:''}</div></div>
+ <div class="tags">${it.isNew?'<span class="tg">NEW</span>':''}${done?`<span class="tg">${esc(done)} 주문함</span>`:''}${it.off?'<span class="tg" style="background:#e05a5a;color:#fff">품절</span>':''}</div></div>
  <button class="cmpb${inC?' on':''}" data-cmp="${esc(g)}" title="사진 비교에 담기" aria-label="사진 비교에 담기">⚖️</button>
  <div class="bd">${ko?`<div class="nm ko">${esc(ko)}</div><div class="cn">${esc(it.t)}</div>`:`<div class="nm">${esc(it.t)}</div>`}
- <div class="pr"><b>¥${it.p}</b><span>약 ${won(it.p)}</span></div>
+ <div class="pr"><b>¥${it.p}</b><span>약 ${won(it.p)}</span></div>${soldTxt(it)?`<div class="sl">🔥 ${soldTxt(it)}</div>`:''}
  <div class="btns"><button data-s="1" class="${s===1?'on1':''}">✅ 살 것</button><button data-s="2" class="${s===2?'on2':''}">🤔 고민</button><button data-s="3" class="${s===3?'on3':''}">❌ 패스</button></div>
  <div class="lk"><a href="${link(g)}" target="_blank" rel="noopener noreferrer">판둬둬 ↗</a><button data-rename="${esc(g)}">이름 붙이기</button></div></div></div>`;
 }
@@ -174,7 +178,7 @@ function browse(){
  if(!S.order.length)return setupView();
  const t=$('q').value.trim().toLowerCase(),st=$('st').value,od=ordered(),so=$('sort').value;
  let items=list().filter(it=>(cat<0||catIdx(it)===cat)&&(!$('nw').checked||it.isNew)&&(!$('hideDone').checked||!od[it.g])&&(st==='all'||(S.picks[it.g]||0)===+st)&&(!t||(it.t+' '+(S.names[it.g]||'')).toLowerCase().includes(t)));
- if(so!=='def'){if(so!=='new')items.sort((a,b)=>so==='lo'?a.p-b.p:b.p-a.p);return items.length?`<h2>${items.length}개</h2><div class="grid">${items.map(it=>card(it,od)).join('')}</div>`:'<div class="empty">조건에 맞는 상품이 없어요.</div>'}
+ if(so!=='def'){if(so!=='new')items.sort((a,b)=>so==='sold'?soldN(b)-soldN(a):so==='lo'?a.p-b.p:b.p-a.p);return items.length?`<h2>${items.length}개</h2><div class="grid">${items.map(it=>card(it,od)).join('')}</div>`:'<div class="empty">조건에 맞는 상품이 없어요.</div>'}
  let h='';CATS.forEach((c,i)=>{const it=items.filter(x=>catIdx(x)===i);if(it.length)h+=`<h2>${c[0]} <small>${it.length}개</small></h2><div class="grid">${it.map(x=>card(x,od)).join('')}</div>`});
  return h||'<div class="empty">조건에 맞는 상품이 없어요.</div>';
 }
@@ -209,35 +213,40 @@ function histView(){
  `<div class="panel"><b>백업·기기 옮기기</b><div class="hint" style="margin:4px 0 8px">모든 내용은 이 브라우저에만 저장돼요. 다른 기기로 옮기려면 아래 글자를 복사해서, 새 기기의 '찜 불러오기'에 붙여넣으세요.</div><button class="pbtn ghost" id="bkCopy">백업 글자 복사</button> <button class="x" id="wipe">모든 기록 지우기</button></div>`;
 }
 function setupView(){
- const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent),isMob=/Android|iP(hone|ad|od)/.test(navigator.userAgent);
+ const ua=navigator.userAgent,isIOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isMob=isIOS||/Android/.test(ua);
  const tab=window.__stab||(isIOS?'ios':isMob?'and':'pc');
- const T={and:`<ol class="steps">
-  <li>아래 <b>코드 복사</b>를 눌러요.<br><button class="pbtn" id="bmCopy">📋 코드 복사</button></li>
-  <li>크롬에서 아무 페이지나 열고 <b>⋮ → ☆(북마크)</b>를 눌러 저장한 뒤, <b>수정</b>을 눌러요.</li>
-  <li>이름은 <b>찜가져오기</b>, 주소(URL) 칸은 지우고 복사한 코드를 <b>붙여넣어</b> 저장해요. <span class="hint">(처음 한 번만)</span></li>
-  <li><a href="https://mobile.pinduoduo.com/likes.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">판둬둬 웹 찜 페이지</a>를 크롬으로 열어 로그인해요. 앱으로 넘어가려 하면 '웹에서 계속'을 골라요.</li>
-  <li>찜 페이지에서 <b>주소창에 '찜가져오기'를 입력</b>하고, 아래 뜨는 <b>★ 찜가져오기</b>를 눌러요.</li>
-  <li>다 모이면 <b>복사하기</b> → 이 앱으로 돌아와 아래 칸에 붙여넣고 <b>불러오기</b>.</li></ol>`,
- ios:`<ol class="steps">
-  <li>아래 <b>코드 복사</b>를 눌러요.<br><button class="pbtn" id="bmCopy">📋 코드 복사</button></li>
-  <li>사파리에서 아무 페이지나 열고 <b>공유(□↑) → 북마크 추가</b>로 저장해요.</li>
-  <li><b>북마크(📖) → 편집</b>에서 방금 만든 북마크를 눌러, 이름은 <b>찜가져오기</b>, 주소는 지우고 복사한 코드를 <b>붙여넣어</b> 저장해요. <span class="hint">(처음 한 번만)</span></li>
-  <li><a href="https://mobile.pinduoduo.com/likes.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">판둬둬 웹 찜 페이지</a>를 사파리로 열어 로그인해요.</li>
-  <li>찜 페이지에서 <b>북마크(📖) → 찜가져오기</b>를 눌러요.</li>
-  <li>다 모이면 <b>복사하기</b> → 이 앱으로 돌아와 아래 칸에 붙여넣고 <b>불러오기</b>.</li></ol>`,
- pc:`<ol class="steps">
-  <li>아래 초록 버튼을 브라우저 <b>북마크바로 끌어다 놓아요</b>. (북마크바: Ctrl+Shift+B)<br><a class="bm" id="bm" href="#">📥 판둬둬 찜 가져오기</a> <button class="x" id="bmCopy">또는 코드 복사</button></li>
-  <li><a href="https://mobile.pinduoduo.com/likes.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">판둬둬 웹 찜 페이지</a>에 로그인해요.</li>
-  <li>찜 페이지에서 북마크 <b>📥 판둬둬 찜 가져오기</b>를 누르고, 다 모이면 <b>복사하기</b>.</li>
-  <li>이 화면으로 돌아와 아래 칸에 붙여넣고 <b>불러오기</b>.</li></ol>`};
+ const pdd=`<a class="pbtn ghost" href="https://mobile.pinduoduo.com/likes.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:6px">판둬둬 찜 페이지 열기 ↗</a>`;
+ const prep=`<button class="pbtn" id="bmCopy">📋 준비 시작 (코드 복사)</button>`;
+ const T={
+ ios:{once:[
+   `${prep}<div class="hint">홈 화면 아이콘 말고, <b>사파리</b>에서 이 페이지를 열어 둔 상태로 해 주세요.</div>`,
+   `사파리의 <b>공유 버튼(□↑)</b> → <b>북마크 추가</b> → <b>저장</b>.<div class="hint">공유 버튼이 안 보이면 ⋯ 안에 있어요. 이름은 '찜가져오기'로 미리 들어가 있어요.</div>`,
+   `<b>북마크 버튼(📖)</b> → 오른쪽 아래 <b>편집</b> → <b>찜가져오기</b>를 눌러요. 아래쪽 <b>주소 칸을 ⓧ로 지우고</b>, 길게 눌러 <b>붙여넣기</b> → <b>완료</b>.`],
+  each:[`${pdd}<div class="hint">로그인할 땐 국가를 Republic of Korea로 바꾸면 한국 번호로 돼요.</div>`,
+   `찜 페이지에서 <b>📖 → 찜가져오기</b>를 눌러요.`,
+   `다 모이면 <b>장바구니로 보내기</b>를 눌러요. 끝!`]},
+ and:{once:[
+   prep,
+   `크롬 <b>⋮ → ☆</b>를 눌러 북마크하고, 아래에 뜨는 <b>수정</b>을 눌러요.`,
+   `이름이 <b>찜가져오기</b>인지 확인하고, <b>주소(URL) 칸을 지우고 붙여넣기</b> → 저장.`],
+  each:[`${pdd}<div class="hint">앱으로 넘어가려 하면 '웹에서 계속'을 골라요. 로그인할 땐 국가를 Republic of Korea로.</div>`,
+   `찜 페이지 <b>주소창에 '찜가져오기'</b>를 쓰고, 아래 뜨는 <b>★ 찜가져오기</b>를 눌러요.`,
+   `다 모이면 <b>장바구니로 보내기</b>를 눌러요. 끝!`]},
+ pc:{once:[
+   `아래 초록 버튼을 <b>북마크바로 끌어다 놓아요</b>. (북마크바가 안 보이면 Ctrl+Shift+B)<br><a class="bm" id="bm" href="#" style="margin-top:6px">📥 찜가져오기</a>`],
+  each:[pdd,`찜 페이지에서 북마크 <b>📥 찜가져오기</b>를 눌러요.`,`다 모이면 <b>장바구니로 보내기</b>를 눌러요. 끝!`]}}[tab];
+ const ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ const fb=location.hash==='#paste'||window.__recvFail;
  return `<div class="panel"><div style="font-weight:700;font-size:17px;margin-bottom:4px">내 판둬둬 찜 불러오기</div>
- <div class="hint">처음 한 번 준비하면, 다음부터는 찜 페이지에서 '찜가져오기'만 누르면 돼요. 로그인은 Country/region을 <b>Republic of Korea</b>로 바꾸면 한국 번호로 돼요.</div>
- <div class="chips" style="margin:10px 0 0">${[['and','안드로이드'],['ios','아이폰'],['pc','PC']].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-stab="${k}">${l}</button>`).join('')}</div>
- ${T[tab]}
+ <div class="chips" style="margin:6px 0 4px">${[['ios','아이폰'],['and','안드로이드'],['pc','PC']].map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-stab="${k}">${l}</button>`).join('')}</div>
+ ${lastImport?`<div class="hint" style="color:var(--g);margin:6px 0">${esc(lastImport)}</div>`:''}
+ <div class="sh">① 처음 한 번만 <span class="hint">· 1분이면 돼요</span></div>${ol(T.once)}
+ <div class="sh">② 찜 불러올 때마다</div>${ol(T.each)}
+ <details ${fb?'open':''} style="margin-top:12px"><summary class="hint" style="cursor:pointer">자동으로 안 들어갔나요? 여기에 붙여넣기</summary>
+ ${fb?'<div class="hint" style="margin:6px 0">찜 목록은 이미 복사돼 있어요. 아래 칸을 길게 눌러 <b>붙여넣기</b> → <b>불러오기</b>만 누르세요.</div>':''}
  <textarea id="imp" placeholder="여기에 붙여넣기"></textarea>
- <div class="row" style="margin-top:8px"><button class="pbtn" id="impBtn">불러오기</button><span class="hint" id="impMsg">${lastImport?esc(lastImport):''}</span></div>
- <div class="hint" style="margin-top:10px">다시 불러오면 새로 찜한 상품엔 NEW가 붙고, 찜을 해제한 상품은 빠져요. 고른 것(✅🤔❌)과 주문 기록은 그대로예요. 상품 이름은 중국어로 들어오니 '이름 붙이기'로 한국어 이름을 달거나 브라우저 번역을 써 보세요.</div>
- <div class="hint" style="margin-top:6px">홈 화면에 추가해 두면 앱처럼 쓸 수 있어요. (크롬 ⋮ → 홈 화면에 추가 / 사파리 공유 → 홈 화면에 추가)</div></div>`;
+ <div class="row" style="margin-top:8px"><button class="pbtn" id="impBtn">불러오기</button></div></details>
+ <div class="hint" style="margin-top:12px">다시 불러오면 새로 찜한 건 NEW가 붙고, 찜을 해제한 건 빠져요. 고른 것(✅🤔❌)과 주문 기록은 그대로예요.</div></div>`;
 }
 function dock(){
  const b=basket(),krw=b.reduce((s,it)=>s+it.p,0)*S.rate,r=krw/S.budget;
@@ -259,22 +268,22 @@ function doImport(txt){
  if(!o||!o.pdd||!Array.isArray(o.items))return '판둬둬 찜 데이터가 아니에요.';
  const first=!S.order.length,now=new Set();let added=0;
  Object.values(S.items).forEach(it=>it.isNew=false);
- o.items.forEach(([g,t,p,img])=>{g=String(g);if(!/^\d{5,}$/.test(g))return;now.add(g);
-  if(S.items[g]){Object.assign(S.items[g],{t:String(t||''),p:+p||0,img:String(img||''),gone:false})}
-  else{S.items[g]={g,t:String(t||''),p:+p||0,img:String(img||''),isNew:!first,gone:false};added++}});
+ o.items.forEach(([g,t,p,img,sl,off,fav])=>{g=String(g);if(!/^\d{5,}$/.test(g))return;now.add(g);const ex={sl:String(sl||''),off:!!off};
+  if(S.items[g]){Object.assign(S.items[g],{t:String(t||''),p:+p||0,img:String(img||''),gone:false},sl!==undefined?ex:{})}
+  else{S.items[g]=Object.assign({g,t:String(t||''),p:+p||0,img:String(img||''),isNew:!first,gone:false},ex);added++}});
  let gone=0;Object.values(S.items).forEach(it=>{if(!now.has(it.g)&&!it.gone){it.gone=true;gone++}});
  S.order=o.items.map(x=>String(x[0])).filter(g=>S.items[g]);
  S.lastAt=String(o.at||'');save();
  return first?`찜 ${now.size}개를 불러왔어요!`:`${now.size}개 불러옴 · 새로 찜 ${added}개 · 찜 해제 ${gone}개`;
 }
-function setView(v){view=v;render();window.scrollTo({top:0})}
+function setView(v){view=v;if(v!=='setup')document.title=TITLE0;render();window.scrollTo({top:0})}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v)});
 $('dock').addEventListener('click',e=>{if(e.target.closest('[data-go]'))setView('order')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip[data-c]');if(!b)return;cat=+b.dataset.c;render()});
 ['q','st','sort','nw','hideDone'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
 document.addEventListener('click',e=>{
  const stb=e.target.closest('[data-stab]');if(stb){window.__stab=stb.dataset.stab;render();return}
- if(e.target.closest('#bmCopy')){const b=e.target.closest('#bmCopy');navigator.clipboard.writeText(BOOKMARKLET).then(()=>{b.textContent='복사됐어요 ✓'},()=>{const t=document.createElement('textarea');t.value=BOOKMARKLET;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='복사됐어요 ✓'});return}
+ if(e.target.closest('#bmCopy')){document.title='찜가져오기';const b=e.target.closest('#bmCopy');navigator.clipboard.writeText(BOOKMARKLET).then(()=>{b.textContent='복사됐어요 ✓'},()=>{const t=document.createElement('textarea');t.value=BOOKMARKLET;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='복사됐어요 ✓'});return}
  if(e.target.closest('#bm')){e.preventDefault();alert('이 버튼은 누르는 게 아니라, 북마크바로 끌어다 놓는 거예요.');return}
  const z=e.target.closest('[data-zoom]');if(z&&!e.target.closest('button')){$('zoom').querySelector('img').src=src(z.dataset.zoom).replace(/&amp;/g,'&');$('zoom').classList.add('on');return}
  if(e.target.closest('#zoom')){$('zoom').classList.remove('on');return}
@@ -297,6 +306,15 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('rn')){const g=e.target.dataset.g,v=e.target.value.trim();if(v)S.names[g]=v;else delete S.names[g];save();render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').classList.remove('on');if(e.key==='Enter'&&e.target.classList.contains('rn'))e.target.blur()});
+const TITLE0=document.title;
+if(/^#(recv|paste)$/.test(location.hash)){view='setup';
+ if(location.hash==='#recv'){let got=false;
+  window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){}
+   if(got||typeof e.data!=='string'||!/(^|\.)(pinduoduo|yangkeduo)\.com$/.test(h))return;got=true;
+   lastImport=doImport(e.data);history.replaceState(null,'',location.pathname);setView(S.order.length&&/불러왔|불러옴/.test(lastImport)?'browse':'setup');
+   const t=document.createElement('div');t.textContent='✓ '+lastImport;t.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:#7ee0a1;color:#0b0b0c;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px #0008';document.body.appendChild(t);setTimeout(()=>t.remove(),4000)});
+  const ping=setInterval(()=>{if(got||!window.opener)return clearInterval(ping);try{window.opener.postMessage('pdd-ready','*')}catch(_){}},300);
+  setTimeout(()=>{clearInterval(ping);if(!got){window.__recvFail=true;if(view==='setup')render()}},5000)}}
 render();
 }
 </script>
